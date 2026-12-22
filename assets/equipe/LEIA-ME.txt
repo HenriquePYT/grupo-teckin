@@ -1,0 +1,14 @@
+FOTOS DOS COLABORADORES
+=======================
+
+Salve aqui os retratos com proporção 4:5 (recomendado: 800 × 1000 px, JPG ou WebP, até ~200 KB):
+
+  assets/equipe/ryan-mendanha.jpg
+  assets/equipe/henrique-antonio.jpg
+  assets/equipe/samuel-silva.jpg
+
+Depois, em src/js/data/team.js, preencha o campo "photo" de cada pessoa com o caminho do arquivo,
+por exemplo: photo: 'assets/equipe/ryan-mendanha.jpg'
+
+Enquanto "photo" estiver vazio, o site exibe automaticamente o retrato tipográfico com as iniciais
+da pessoa (ex.: "RM"), no mesmo estilo visual.

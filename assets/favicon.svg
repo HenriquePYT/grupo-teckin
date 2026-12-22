@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Grupo TECkiN">
+  <title>Grupo TECkiN</title>
+  <!-- Símbolo: quadrado azul-marinho profundo com o monograma "ki" -->
+  <rect width="128" height="128" rx="29" fill="#0F182A"/>
+  <rect x="0.75" y="0.75" width="126.5" height="126.5" rx="28.25" fill="none" stroke="#FFFFFF" stroke-opacity="0.07" stroke-width="1.5"/>
+
+  <!-- Letra "k" -->
+  <rect x="28" y="46" width="11" height="50" rx="1" fill="#F5F3EE"/>
+  <polygon points="43.48,77.2 63.48,49.2 54.52,42.8 34.52,70.8" fill="#F5F3EE"/>
+  <polygon points="41.03,69.36 54.03,95.86 63.97,91.14 50.97,64.64" fill="#F5F3EE"/>
+
+  <!-- Letra "i" com ponto em ciano -->
+  <rect x="73" y="61" width="11" height="35" rx="1" fill="#F5F3EE"/>
+  <rect x="73" y="46" width="11" height="11" rx="1.5" fill="#00A8D6"/>
+
+  <!-- Marca: moldura ciano-clara com quadrado ciano (eco do "i" e do tile) -->
+  <rect x="92" y="24" width="18" height="18" rx="2.5" fill="none" stroke="#6FD8F3" stroke-width="3.5"/>
+  <rect x="99.5" y="31.5" width="8" height="8" rx="1" fill="#00A8D6"/>
+</svg>
