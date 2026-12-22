@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Grupo TECkiN — Automação, sites e IA sob medida</title>
+    <meta
+      name="description"
+      content="Grupo TECkiN: automação de processos, sites de alta performance e soluções de inteligência artificial sob medida para o seu negócio."
+    />
+    <meta name="author" content="Grupo TECkiN" />
+    <meta name="theme-color" content="#0B1424" />
+    <meta name="color-scheme" content="light" />
+
+    <!-- Open Graph / redes sociais -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Grupo TECkiN" />
+    <meta property="og:title" content="Grupo TECkiN — Automação, sites e IA sob medida" />
+    <meta
+      property="og:description"
+      content="Processos que rodam sozinhos, sites rápidos de verdade e inteligência artificial aplicada ao que o seu negócio já faz."
+    />
+    <!-- Ao publicar, troque o caminho relativo abaixo pela URL absoluta (https://seudominio.com/assets/og-image.png) -->
+    <meta property="og:image" content="assets/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Grupo TECkiN — Automação, sites e IA que resolvem problemas reais." />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+    <!-- Fontes: Space Grotesk (títulos), Inter (texto), JetBrains Mono (rótulos técnicos) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Estilos -->
+    <link rel="stylesheet" href="src/styles/tokens.css" />
+    <link rel="stylesheet" href="src/styles/base.css" />
+    <link rel="stylesheet" href="src/styles/components.css" />
+    <link rel="stylesheet" href="src/styles/sections.css" />
+
+    <!-- Ativa os estados iniciais das animações apenas quando há JavaScript -->
+    <script>
+      document.documentElement.classList.add('js');
+    </script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+    <!-- ============================================================
+         HEADER FIXO
+         ============================================================ -->
+    <header class="site-header" data-header>
+      <div class="container site-header__inner">
+        <a class="brand" href="#inicio" aria-label="Grupo TECkiN — voltar ao início">
+          <img class="brand__mark" src="assets/logo.svg" alt="" width="38" height="38" />
+          <span class="brand__name">Grupo <strong>TECkiN</strong></span>
+        </a>
+
+        <nav class="site-nav" aria-label="Navegação principal">
+          <ul class="nav__list">
+            <li><a class="nav__link" href="#a-ideia" data-nav-link>A Ideia</a></li>
+            <li><a class="nav__link" href="#colaboradores" data-nav-link>Colaboradores</a></li>
+            <li><a class="nav__link" href="#projetos" data-nav-link>Projetos</a></li>
+            <li><a class="nav__link" href="#redes-sociais" data-nav-link>Redes Sociais</a></li>
+          </ul>
+        </nav>
+
+        <div class="header__actions">
+          <a class="btn btn--sm header__cta" href="#contato" data-contact-link aria-label="Falar com o Grupo TECkiN por e-mail">
+            Falar com a gente
+            <svg class="icon icon--arrow" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </a>
+
+          <button
+            class="nav-toggle"
+            type="button"
+            data-nav-toggle
+            aria-controls="menu-mobile"
+            aria-expanded="false"
+            aria-label="Abrir menu de navegação"
+          >
+            <span class="nav-toggle__bar" aria-hidden="true"></span>
+            <span class="nav-toggle__bar" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Painel de navegação mobile (fora do header para o position: fixed funcionar) -->
+    <div class="nav-panel" id="menu-mobile">
+      <nav aria-label="Navegação mobile">
+        <ul class="nav-panel__list">
+          <li class="nav-panel__item">
+            <a class="nav-panel__link" href="#a-ideia" data-nav-link><span class="nav-panel__num" aria-hidden="true">01</span>A Ideia</a>
+          </li>
+          <li class="nav-panel__item">
+            <a class="nav-panel__link" href="#colaboradores" data-nav-link><span class="nav-panel__num" aria-hidden="true">02</span>Colaboradores</a>
+          </li>
+          <li class="nav-panel__item">
+            <a class="nav-panel__link" href="#projetos" data-nav-link><span class="nav-panel__num" aria-hidden="true">03</span>Projetos</a>
+          </li>
+          <li class="nav-panel__item">
+            <a class="nav-panel__link" href="#redes-sociais" data-nav-link><span class="nav-panel__num" aria-hidden="true">04</span>Redes Sociais</a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="nav-panel__footer">
+        <a class="btn" href="#contato" data-contact-link aria-label="Falar com o Grupo TECkiN por e-mail">
+          Falar com a gente
+          <svg class="icon icon--arrow" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+        </a>
+        <p class="nav-panel__note">Grupo TECkiN — Automação · Sites · IA</p>
+      </div>
+    </div>
+
+    <main id="conteudo">
+      <noscript>
+        <p style="padding: 1rem 1.25rem; background: #fff3cd; color: #3d2c00; font-size: 0.9375rem">
+          Ative o JavaScript para ver os colaboradores, projetos e redes sociais. Para falar com o Grupo TECkiN, escreva para
+          <a href="mailto:contato@grupoteckin.com.br" style="text-decoration: underline">contato@grupoteckin.com.br</a>.
+        </p>
+      </noscript>
+
+      <!-- ============================================================
+           HERO
+           ============================================================ -->
+      <section class="hero" id="inicio" aria-labelledby="hero-title">
+        <div class="hero__grid-bg" aria-hidden="true"></div>
+
+        <div class="container hero__inner">
+          <div class="hero__meta" data-reveal style="--i: 0">
+            <p class="eyebrow">
+              <span class="eyebrow__mark" aria-hidden="true"></span>
+              Grupo TECkiN — Tecnologia aplicada
+            </p>
+            <p class="hero__meta-right">Automação / Sites / IA</p>
+          </div>
+
+          <h1 class="hero__title" id="hero-title" data-reveal="mask">
+            <span class="mask-line" style="--i: 0"><span>Automação, sites</span></span>
+            <span class="mask-line" style="--i: 1"><span>e IA que <em>resolvem</em></span></span>
+            <span class="mask-line" style="--i: 2"><span><em>problemas reais.</em></span></span>
+          </h1>
+
+          <div class="hero__bottom">
+            <div class="hero__intro" data-reveal style="--i: 3">
+              <p class="hero__lead">
+                O Grupo TECkiN projeta e constrói sistemas sob medida: processos que rodam sozinhos, sites rápidos de
+                verdade e inteligência artificial aplicada ao que o seu negócio já faz.
+              </p>
+
+              <div class="hero__actions">
+                <a class="btn" href="#contato" data-contact-link aria-label="Falar com o Grupo TECkiN por e-mail">
+                  Falar com a gente
+                  <svg class="icon icon--arrow" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+                </a>
+                <a class="btn btn--ghost" href="#a-ideia">
+                  Conhecer a ideia
+                  <svg class="icon icon--arrow icon--arrow-down" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg>
+                </a>
+              </div>
+            </div>
+
+            <ul class="hero__index" data-hero-index data-reveal style="--i: 4" aria-label="Frentes de atuação"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           01 — A IDEIA / O QUE FAZEMOS
+           ============================================================ -->
+      <section class="section ideia" id="a-ideia" aria-labelledby="ideia-title">
+        <div class="container ideia__layout">
+          <div class="ideia__aside" data-reveal>
+            <p class="eyebrow">
+              <span class="eyebrow__num">01</span>
+              <span class="eyebrow__line" aria-hidden="true"></span>
+              A Ideia
+            </p>
+            <h2 class="ideia__title" id="ideia-title">
+              Não vendemos ferramentas. Construímos o que <em>faz o seu negócio andar.</em>
+            </h2>
+            <div class="ideia__text">
+              <p>
+                O Grupo TECkiN nasceu de uma ideia simples: tecnologia só faz sentido quando tira peso das costas de quem
+                trabalha. Por isso olhamos primeiro para o processo — e só depois escolhemos a ferramenta.
+              </p>
+              <p>
+                Somos três pessoas com frentes complementares. Isso significa conversa direta, decisões rápidas e um
+                projeto que não fica preso entre departamentos.
+              </p>
+            </div>
+            <p class="ideia__sign">
+              <strong>Grupo TECkiN</strong>
+              <span>Automação · Web · Inteligência Artificial</span>
+            </p>
+          </div>
+
+          <div class="bento">
+            <!-- Frente 01 — Automação (cartão âncora, escuro) -->
+            <article class="bento__card bento__card--dark bento__card--auto" data-reveal="panel" style="--i: 0">
+              <header class="bento__head">
+                <span class="bento__num">01</span>
+                <span class="bento__tag">Frente</span>
+              </header>
+
+              <div class="bento__content">
+                <h3 class="bento__title">Automação de processos</h3>
+                <p class="bento__text">
+                  Fluxos que eliminam trabalho repetitivo: integrações entre planilhas, sistemas e mensageria, rotinas
+                  agendadas e relatórios que chegam prontos — sem ninguém precisar montar tudo de novo toda semana.
+                </p>
+              </div>
+
+              <ul class="bento__tags" aria-label="Exemplos de automação">
+                <li class="chip">Integrações</li>
+                <li class="chip">Rotinas agendadas</li>
+                <li class="chip">Relatórios</li>
+              </ul>
+
+              <div class="flow" aria-hidden="true">
+                <div class="flow__step">
+                  <span class="flow__k">01 · Entrada</span>
+                  <span class="flow__v">Dados espalhados</span>
+                </div>
+                <span class="flow__link"><i></i></span>
+                <div class="flow__step">
+                  <span class="flow__k">02 · Regra</span>
+                  <span class="flow__v">Lógica sob medida</span>
+                </div>
+                <span class="flow__link"><i></i></span>
+                <div class="flow__step flow__step--end">
+                  <span class="flow__k">03 · Ação</span>
+                  <span class="flow__v">Trabalho entregue</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Frente 02 — Sites -->
+            <article class="bento__card bento__card--web" data-reveal="panel" style="--i: 1">
+              <header class="bento__head">
+                <span class="bento__num">02</span>
+                <span class="bento__tag">Frente</span>
+              </header>
+
+              <div class="bento__content">
+                <h3 class="bento__title">Sites de alta performance</h3>
+                <p class="bento__text">
+                  Páginas institucionais, portfólios e landing pages construídas do zero: carregamento rápido, leitura
+                  impecável no celular, acessibilidade de verdade e estrutura pensada para o Google encontrar.
+                </p>
+              </div>
+
+              <ul class="bento__tags" aria-label="Cuidados em cada site">
+                <li class="chip">Design</li>
+                <li class="chip">Performance</li>
+                <li class="chip">SEO técnico</li>
+                <li class="chip">Acessibilidade</li>
+              </ul>
+
+              <div class="webviz" aria-hidden="true">
+                <div class="webviz__frame">
+                  <div class="webviz__bar"><span></span><span></span><span></span></div>
+                  <div class="webviz__body">
+                    <span class="webviz__block webviz__block--title"></span>
+                    <span class="webviz__block"></span>
+                    <span class="webviz__block webviz__block--sm"></span>
+                    <span class="webviz__block"></span>
+                    <span class="webviz__block webviz__block--sm"></span>
+                    <span class="webviz__cta"></span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Frente 03 — IA -->
+            <article class="bento__card bento__card--ia" data-reveal="panel" style="--i: 2">
+              <header class="bento__head">
+                <span class="bento__num">03</span>
+                <span class="bento__tag">Frente</span>
+              </header>
+
+              <div class="bento__content">
+                <h3 class="bento__title">Soluções de IA</h3>
+                <p class="bento__text">
+                  Assistentes, classificadores e automações com modelos de linguagem aplicados a tarefas concretas:
+                  triagem de mensagens, resumo de documentos, atendimento e apoio à decisão.
+                </p>
+              </div>
+
+              <ul class="bento__tags" aria-label="Tecnologias de IA">
+                <li class="chip">LLMs</li>
+                <li class="chip">Agentes</li>
+                <li class="chip">APIs</li>
+              </ul>
+
+              <div class="aiviz" aria-hidden="true">
+                <span class="aiviz__prompt">›</span>
+                <span>entrada bruta</span>
+                <span class="aiviz__arrow">→</span>
+                <span class="aiviz__out">resposta útil</span>
+                <span class="aiviz__caret"></span>
+              </div>
+            </article>
+
+            <!-- Como trabalhamos -->
+            <article class="bento__card bento__card--process" data-reveal="panel" style="--i: 3">
+              <header class="bento__head">
+                <span class="bento__num" aria-hidden="true">+</span>
+                <span class="bento__tag">Como trabalhamos</span>
+              </header>
+
+              <ol class="process">
+                <li class="process__step">
+                  <span class="process__num">01</span>
+                  <h3 class="process__name">Diagnóstico</h3>
+                  <p class="process__text">Entendemos o processo atual e onde ele trava.</p>
+                </li>
+                <li class="process__step">
+                  <span class="process__num">02</span>
+                  <h3 class="process__name">Proposta</h3>
+                  <p class="process__text">Escopo, prazo e o que fica de fora — sem letra miúda.</p>
+                </li>
+                <li class="process__step">
+                  <span class="process__num">03</span>
+                  <h3 class="process__name">Construção</h3>
+                  <p class="process__text">Entregas frequentes para você acompanhar de perto.</p>
+                </li>
+                <li class="process__step">
+                  <span class="process__num">04</span>
+                  <h3 class="process__name">Evolução</h3>
+                  <p class="process__text">Medimos o resultado e ajustamos o que precisar.</p>
+                </li>
+              </ol>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           02 — COLABORADORES
+           ============================================================ -->
+      <section class="section team" id="colaboradores" aria-labelledby="colaboradores-title">
+        <div class="container">
+          <header class="section-head">
+            <div data-reveal>
+              <p class="eyebrow">
+                <span class="eyebrow__num">02</span>
+                <span class="eyebrow__line" aria-hidden="true"></span>
+                Colaboradores
+              </p>
+              <h2 class="section-head__title" id="colaboradores-title">
+                Três cabeças, uma mesma forma de <em>trabalhar.</em>
+              </h2>
+            </div>
+            <p class="section-head__lead" data-reveal style="--i: 1">
+              Cada um cuida de uma frente, mas todo projeto passa pelas mãos do grupo inteiro. Sem intermediários: você
+              fala com quem constrói.
+            </p>
+          </header>
+
+          <!-- Preenchido por src/js/modules/render.js a partir de src/js/data/team.js -->
+          <div class="team__grid" data-team-grid></div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           03 — PROJETOS FUTUROS
+           ============================================================ -->
+      <section class="section projects" id="projetos" aria-labelledby="projetos-title">
+        <div class="container">
+          <header class="section-head">
+            <div data-reveal>
+              <p class="eyebrow">
+                <span class="eyebrow__num">03</span>
+                <span class="eyebrow__line" aria-hidden="true"></span>
+                Projetos futuros
+              </p>
+              <h2 class="section-head__title" id="projetos-title">
+                O que estamos <em>construindo agora.</em>
+              </h2>
+            </div>
+            <p class="section-head__lead" data-reveal style="--i: 1">
+              Ainda estamos no começo, e preferimos ser honestos: os primeiros projetos do grupo estão em andamento. Cada
+              cartão abaixo é um slot pronto para receber nome, descrição, tecnologias e link assim que a entrega for
+              anunciada.
+            </p>
+          </header>
+
+          <!-- Preenchido por src/js/modules/render.js a partir de src/js/data/projects.js -->
+          <div class="projects__grid" data-projects-grid></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============================================================
+         04 — REDES SOCIAIS, CONTATO & RODAPÉ
+         ============================================================ -->
+    <footer class="site-footer on-dark">
+      <section class="social" id="redes-sociais" aria-labelledby="redes-title">
+        <div class="container social__layout">
+          <div class="social__intro" data-reveal>
+            <p class="eyebrow">
+              <span class="eyebrow__num">04</span>
+              <span class="eyebrow__line" aria-hidden="true"></span>
+              Redes Sociais
+            </p>
+            <h2 class="social__title" id="redes-title">Veja de perto o que estamos <em>construindo.</em></h2>
+            <p class="social__lead">
+              Lançamentos, demonstrações e o dia a dia de quem está colocando os projetos de pé. É só escolher por onde
+              acompanhar.
+            </p>
+          </div>
+
+          <!-- Preenchido por src/js/modules/render.js a partir de src/js/data/site.js -->
+          <ul class="social__list" data-social-list></ul>
+        </div>
+      </section>
+
+      <div class="container footer__contact" id="contato">
+        <div data-reveal>
+          <p class="eyebrow">
+            <span class="eyebrow__num">@</span>
+            <span class="eyebrow__line" aria-hidden="true"></span>
+            Contato direto
+          </p>
+          <h2 class="footer__contact-title">
+            Tem um processo travado ou uma ideia esperando para <em>sair do papel?</em>
+          </h2>
+        </div>
+
+        <div class="footer__contact-actions" data-reveal style="--i: 1">
+          <a
+            class="btn btn--accent"
+            href="#contato"
+            data-contact-link
+            aria-label="Falar com o Grupo TECkiN por e-mail"
+          >
+            Falar com a gente
+            <svg class="icon icon--arrow" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </a>
+          <a class="footer__email" href="#contato" data-contact-email aria-label="Enviar e-mail para o Grupo TECkiN">contato@grupoteckin.com.br</a>
+        </div>
+      </div>
+
+      <div class="container footer__bottom">
+        <div class="footer__brand">
+          <a class="brand" href="#inicio" aria-label="Grupo TECkiN — voltar ao início">
+            <img class="brand__mark" src="assets/logo.svg" alt="" width="38" height="38" />
+            <span class="brand__name brand__name--light">Grupo <strong>TECkiN</strong></span>
+          </a>
+          <p class="footer__tagline">Automação, sites e IA sob medida — feitos para funcionar de verdade.</p>
+        </div>
+
+        <nav class="footer__nav" aria-label="Navegação do rodapé">
+          <ul class="footer__nav-list">
+            <li><a class="footer__nav-link" href="#a-ideia">A Ideia</a></li>
+            <li><a class="footer__nav-link" href="#colaboradores">Colaboradores</a></li>
+            <li><a class="footer__nav-link" href="#projetos">Projetos</a></li>
+            <li><a class="footer__nav-link" href="#redes-sociais">Redes Sociais</a></li>
+          </ul>
+        </nav>
+
+        <a class="footer__top" href="#inicio">
+          Voltar ao topo
+          <svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></svg>
+        </a>
+
+        <div class="footer__legal">
+          <p>© <span data-year>2026</span> Grupo TECkiN. Todos os direitos reservados.</p>
+          <p>Automação · Sites · Inteligência artificial</p>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="src/js/main.js"></script>
+  </body>
+</html>
