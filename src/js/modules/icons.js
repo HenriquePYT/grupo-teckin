@@ -1,6 +1,6 @@
 /**
  * Grupo TECkiN — biblioteca de ícones SVG inline (sem dependências externas).
- * Todos são decorativos (aria-hidden="true"): o texto ao lado carrega o significado.
+ * Todos são decorativos (aria-hidden="true"): o texto ou aria-label carrega o significado.
  */
 
 const stroke = (paths, extra = '') =>
@@ -18,6 +18,23 @@ export const ICONS = {
   ),
   link: stroke(
     '<path d="M10 13a5 5 0 0 0 7.07 0l2.12-2.12a5 5 0 0 0-7.07-7.07L11 4.93"/><path d="M14 11a5 5 0 0 0-7.07 0L4.81 13.12a5 5 0 0 0 7.07 7.07L13 19.07"/>'
+  ),
+  copy: stroke(
+    '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>'
+  ),
+  check: stroke('<path d="M20 6 9 17l-5-5"/>'),
+  plus: stroke('<path d="M12 5v14"/><path d="M5 12h14"/>'),
+  close: stroke('<path d="M18 6 6 18"/><path d="m6 6 12 12"/>'),
+  play: stroke('<polygon points="6 4 20 12 6 20 6 4"/>'),
+  sun: stroke(
+    '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>'
+  ),
+  moon: stroke('<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>'),
+  sliders: stroke(
+    '<line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="2" y1="14" x2="6" y2="14"/><line x1="10" y1="8" x2="14" y2="8"/><line x1="18" y1="16" x2="22" y2="16"/>'
+  ),
+  whatsapp: stroke(
+    '<path d="M21 11.5a8.5 8.5 0 0 1-12.55 7.47L3 20.5l1.58-5.1A8.5 8.5 0 1 1 21 11.5Z"/><path d="M9.5 9.2c.2-.4.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.2.1.5-.1.7l-.5.6c-.1.2-.2.4 0 .6a6.4 6.4 0 0 0 2.7 2.4c.2.1.4.1.6-.1l.6-.6c.2-.2.5-.2.7-.1l1.5.7c.3.1.4.3.4.6v.5c0 .4-.2.8-.6 1-.5.3-1.4.4-2.5 0a8.6 8.6 0 0 1-4.8-4.4c-.6-1.2-.5-2.3-.1-2.9Z"/>'
   ),
   instagram: stroke(
     '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/>'

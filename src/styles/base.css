@@ -37,6 +37,15 @@ body {
   overflow-x: clip;
 }
 
+body.menu-open,
+body.dialog-open {
+  overflow: hidden;
+}
+
+[hidden] {
+  display: none !important;
+}
+
 img,
 picture,
 svg,
@@ -62,6 +71,13 @@ button {
   border: 0;
   padding: 0;
   cursor: pointer;
+}
+
+a,
+button,
+summary,
+[role="tab"] {
+  touch-action: manipulation;
 }
 
 a {
@@ -110,7 +126,6 @@ p {
   border-radius: var(--radius-xs);
 }
 
-/* Em superfícies escuras o anel usa o ciano claro para manter contraste */
 .on-dark :focus-visible {
   outline-color: var(--dark-ring);
 }
@@ -151,7 +166,7 @@ p {
   font-size: var(--text-sm);
   border-radius: var(--radius-sm);
   transform: translateY(-200%);
-  transition: transform var(--dur) var(--ease-out);
+  transition: transform var(--dur) var(--ease-enter);
 }
 
 .skip-link:focus-visible {
@@ -159,24 +174,34 @@ p {
   outline-color: var(--cyan-300);
 }
 
-/* ---------- Movimento reduzido ---------- */
+/* ---------- Movimento reduzido seletivo (preserva feedback de cor/opacidade) ---------- */
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
   *,
   *::before,
   *::after {
+    animation-play-state: paused !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    transition-delay: 0ms !important;
-    scroll-behavior: auto !important;
+  }
+
+  .js [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 }
 
 @media print {
   .site-header,
-  .site-footer__bottom,
-  .skip-link {
+  .scroll-progress,
+  .footer__bottom,
+  .skip-link,
+  .briefing-dialog {
     display: none !important;
   }
 

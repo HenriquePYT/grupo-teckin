@@ -1,16 +1,14 @@
 /**
- * Grupo TECkiN — renderização das seções dinâmicas.
- * Todo o conteúdo vem de src/js/data/*.js; aqui só cuidamos de montar o HTML.
+ * Grupo TECkiN — renderização e hidratação das seções dinâmicas.
+ * Todo conteúdo vem de src/js/data/*.js e passa por validação de URL fail-closed.
  */
 
-import { SITE, HERO_INDEX, SOCIALS } from '../data/site.js';
+import { SITE, SOCIALS, BRIEFING_OPTIONS } from '../data/site.js';
 import { TEAM } from '../data/team.js';
 import { PROJECTS, PROJECT_STATUS } from '../data/projects.js';
+import { FAQ_ITEMS } from '../data/faq.js';
 import { ICONS, icon } from './icons.js';
-
-/* ------------------------------------------------------------------ */
-/* Utilidades                                                          */
-/* ------------------------------------------------------------------ */
+import { safeUrl, isExternalHttp, safeEmail } from './safe-url.js';
 
 const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 
@@ -18,38 +16,20 @@ function esc(value = '') {
   return String(value).replace(/[&<>"']/g, (char) => ESCAPES[char]);
 }
 
-/** Monta o link mailto a partir das configurações de site.js */
 export function mailtoHref() {
-  return `mailto:${SITE.contactEmail}?subject=${encodeURIComponent(SITE.contactSubject)}`;
-}
-
-function isExternal(url = '') {
-  return /^https?:\/\//i.test(url);
+  const email = safeEmail(SITE.contactEmail);
+  if (!email) return '#contato';
+  return `mailto:${email}?subject=${encodeURIComponent(SITE.contactSubject)}`;
 }
 
 function externalAttrs(url) {
-  return isExternal(url) ? ' target="_blank" rel="noopener noreferrer"' : '';
+  return isExternalHttp(url) ? ' target="_blank" rel="noopener noreferrer"' : '';
 }
 
-/* ------------------------------------------------------------------ */
-/* Hero — índice de frentes                                            */
-/* ------------------------------------------------------------------ */
-
-function renderHeroIndex() {
-  const list = document.querySelector('[data-hero-index]');
-  if (!list) return;
-
-  list.innerHTML = HERO_INDEX.map(
-    (item) => `
-    <li>
-      <a class="hero__index-row" href="#a-ideia" aria-label="${esc(item.label)}: ${esc(item.note)}">
-        <span class="hero__index-num" aria-hidden="true">${esc(item.num)}</span>
-        <span class="hero__index-name">${esc(item.label)}</span>
-        <span class="hero__index-note">${esc(item.note)}</span>
-        ${icon('arrowUpRight', 'hero__index-arrow')}
-      </a>
-    </li>`
-  ).join('');
+function arrowConveyor() {
+  const svg =
+    '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>';
+  return `<span class="arrow-conveyor" aria-hidden="true">${svg}${svg}</span>`;
 }
 
 /* ------------------------------------------------------------------ */
@@ -57,42 +37,64 @@ function renderHeroIndex() {
 /* ------------------------------------------------------------------ */
 
 function memberPortrait(person) {
-  const accent = ['cyan', 'soft'].includes(person.accent) ? ` member__placeholder--${person.accent}` : '';
-  const index = TEAM.indexOf(person) + 1;
+  const accent = ['cyan', 'soft'].includes(person.accent)
+    ? ` member__placeholder--${person.accent}`
+    : '';
+  const photoUrl = safeUrl(person.photo, { allowRelative: true, allowHash: false });
+  const badge = person.frontBadge
+    ? `<span class="member__badge">${esc(person.frontBadge)}</span>`
+    : '';
 
-  const media = person.photo
-    ? `<img src="${esc(person.photo)}" alt="${esc(person.photoAlt || `Retrato de ${person.name}`)}" width="800" height="1000" loading="lazy" decoding="async">`
-    : `<div class="member__placeholder${accent}" role="img" aria-label="Espaço reservado para a foto de ${esc(person.name)} — retrato em breve">
+  const media = photoUrl
+    ? `<img src="${esc(photoUrl)}" alt="${esc(person.photoAlt || `Retrato de ${person.name}`)}" width="800" height="1000" loading="lazy" decoding="async">`
+    : `<div class="member__placeholder${accent}" role="img" aria-label="Retrato tipográfico de ${esc(person.name)}">
          <span class="member__initials" aria-hidden="true">${esc(person.initials)}</span>
-         <span class="member__hint" aria-hidden="true">Retrato em breve</span>
+         <span class="member__hint" aria-hidden="true">Foto em breve</span>
        </div>`;
 
   return `
-    <figure class="member__portrait">
+    <figure class="member__portrait" data-spotlight>
       ${media}
-      <span class="member__index" aria-hidden="true">${String(index).padStart(2, '0')} / ${String(TEAM.length).padStart(2, '0')}</span>
+      ${badge}
     </figure>`;
 }
 
 function memberLinks(person) {
-  const links = Array.isArray(person.links) ? person.links.filter((l) => l && l.url) : [];
+  const links = Array.isArray(person.links)
+    ? person.links
+        .map((l) => ({
+          ...l,
+          safeHref: safeUrl(l?.url, { allowMailto: true, allowRelative: false, allowHash: false }),
+        }))
+        .filter((l) => l.safeHref)
+    : [];
 
-  if (!links.length) {
-    return '<li class="member__soon">Perfil e redes em breve</li>';
-  }
+  const directAction = person.front
+    ? `<li>
+        <button class="member__cta" type="button" data-open-briefing data-briefing-front="${esc(person.front)}">
+          <span>${esc(person.ctaLabel || 'Diagnosticar frente')}</span>
+          ${arrowConveyor()}
+        </button>
+      </li>`
+    : '';
 
-  return links
+  const externalList = links
     .map((link) => {
       const label = esc(link.label || 'Link');
-      const aria = isExternal(link.url) ? `${label} de ${esc(person.name)} (abre em nova aba)` : `${label} de ${esc(person.name)}`;
+      const external = isExternalHttp(link.safeHref);
+      const aria = external
+        ? `${label} de ${esc(person.name)} (abre em nova aba)`
+        : `${label} de ${esc(person.name)}`;
       return `<li>
-        <a class="member__link" href="${esc(link.url)}"${externalAttrs(link.url)} aria-label="${aria}">
+        <a class="member__link" href="${esc(link.safeHref)}"${externalAttrs(link.safeHref)} aria-label="${aria}">
           ${icon(link.icon || 'link')}
           <span>${label}</span>
         </a>
       </li>`;
     })
     .join('');
+
+  return directAction + externalList;
 }
 
 function renderTeam() {
@@ -100,8 +102,8 @@ function renderTeam() {
   if (!grid) return;
 
   grid.innerHTML = TEAM.map(
-    (person, i) => `
-    <article class="member" data-reveal="panel" style="--i: ${i}">
+    (person) => `
+    <article class="member" data-reveal="panel">
       ${memberPortrait(person)}
       <div class="member__info">
         <div class="member__heading">
@@ -109,7 +111,7 @@ function renderTeam() {
           <p class="member__role">${esc(person.role)}</p>
         </div>
         <p class="member__bio">${esc(person.bio)}</p>
-        <ul class="member__links" aria-label="Links de ${esc(person.name)}">
+        <ul class="member__links" aria-label="Contato e links de ${esc(person.name)}">
           ${memberLinks(person)}
         </ul>
       </div>
@@ -118,34 +120,41 @@ function renderTeam() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Projetos futuros                                                    */
+/* Projetos                                                            */
 /* ------------------------------------------------------------------ */
 
 function projectSpanClass(project, index) {
   if (project.status === 'reservado') return 'project--wide';
-  if (project.featured) return 'project--featured';
+  if (project.featured) return 'project--featured border-beam on-dark';
   if (index === 1) return 'project--half';
   return 'project--third';
 }
 
-function projectTech(technologies = []) {
-  const list = Array.isArray(technologies) ? technologies.filter(Boolean) : [];
-  const empty = Math.max(0, 3 - list.length);
-
-  return [
-    ...list.map((tech) => `<li class="chip">${esc(tech)}</li>`),
-    ...Array.from({ length: empty }, () => '<li class="chip chip--empty" aria-hidden="true">Tecnologia</li>'),
-  ].join('');
+function projectTech(project) {
+  const list = Array.isArray(project.technologies) ? project.technologies.filter(Boolean) : [];
+  if (!list.length) {
+    const label = esc(project.emptyTechLabel || 'Stack no lançamento');
+    return `<li class="chip chip--empty">${label}</li>`;
+  }
+  return list.map((tech) => `<li class="chip">${esc(tech)}</li>`).join('');
 }
 
 function projectLink(project) {
-  if (project.link) {
-    return `<a class="project__link" href="${esc(project.link)}"${externalAttrs(project.link)} aria-label="Ver o projeto ${esc(project.name)}${isExternal(project.link) ? ' (abre em nova aba)' : ''}">
+  const href = safeUrl(project.link, { allowRelative: false, allowHash: false });
+  if (href) {
+    return `<a class="project__link" href="${esc(href)}"${externalAttrs(href)} aria-label="Ver o projeto ${esc(project.name)}${isExternalHttp(href) ? ' (abre em nova aba)' : ''}">
       <span>Ver projeto</span>${icon('arrowUpRight', 'icon--arrow')}
     </a>`;
   }
 
-  return `<span class="project__link project__link--soon">${icon('link')}<span>Link em breve</span></span>`;
+  if (project.ctaAction === 'briefing') {
+    return `<button class="btn btn--sm" type="button" data-open-briefing data-magnetic>
+      <span>${esc(project.ctaLabel || 'Montar diagnóstico')}</span>
+      ${arrowConveyor()}
+    </button>`;
+  }
+
+  return `<span class="project__link project__link--soon">${icon('link')}<span>Link no lançamento</span></span>`;
 }
 
 function renderProjects() {
@@ -161,11 +170,20 @@ function renderProjects() {
     const status = PROJECT_STATUS[project.status] || PROJECT_STATUS['em-breve'];
     const spanClass = projectSpanClass(project, i);
     const isReserved = project.status === 'reservado';
+    const isActive = status.tone === 'active';
+    const metaLabel = [project.category, project.year].filter(Boolean).join(' · ') || 'Projeto';
+    const stagesMarkup = project.featured
+      ? `<ul class="project__stages" aria-label="Etapas do projeto">
+          <li class="project__stage project__stage--done">✓ Arquitetura</li>
+          <li class="project__stage project__stage--now">● Construção</li>
+          <li class="project__stage">Lançamento</li>
+        </ul>`
+      : '';
 
     return `
-    <article class="project ${spanClass}${isReserved ? ' project--reserved' : ''}" data-reveal="panel" style="--i: ${i}">
+    <article class="project ${spanClass}${isReserved ? ' project--reserved' : ''}" data-reveal="panel"${isActive ? ' data-ambient' : ''}${project.featured ? ' data-spotlight' : ''}>
       <header class="project__head">
-        <span class="project__index">Projeto ${String(i + 1).padStart(2, '0')}${project.year ? ` · ${esc(project.year)}` : ''}</span>
+        <span class="project__index">${esc(metaLabel)}</span>
         <span class="status status--${status.tone}">
           <span class="status__dot" aria-hidden="true"></span>${esc(status.label)}
         </span>
@@ -174,16 +192,89 @@ function renderProjects() {
       <div class="project__body">
         <h3 class="project__title">${esc(project.name)}</h3>
         <p class="project__desc">${esc(project.description)}</p>
+        ${stagesMarkup}
       </div>
 
       <footer class="project__foot">
-        <ul class="project__tech" aria-label="${isReserved ? 'Tecnologias (a definir)' : 'Tecnologias'}">
-          ${projectTech(project.technologies)}
+        <ul class="project__tech" aria-label="${isReserved ? 'Frentes disponíveis' : 'Tecnologias'}">
+          ${projectTech(project)}
         </ul>
         ${projectLink(project)}
       </footer>
     </article>`;
   }).join('');
+}
+
+/* ------------------------------------------------------------------ */
+/* Perguntas frequentes (FAQ)                                          */
+/* ------------------------------------------------------------------ */
+
+function renderFaq() {
+  const list = document.querySelector('[data-faq-list]');
+  if (!list || !FAQ_ITEMS.length) return;
+
+  list.innerHTML = FAQ_ITEMS.map(
+    (item, index) => `
+    <article class="faq__item" data-faq-item>
+      <h3 class="faq__heading">
+        <button
+          class="faq__trigger"
+          type="button"
+          data-faq-trigger
+          id="faq-btn-${esc(item.id)}"
+          aria-expanded="${index === 0 ? 'true' : 'false'}"
+          aria-controls="faq-panel-${esc(item.id)}"
+        >
+          <span class="faq__question">${esc(item.question)}</span>
+          <span class="faq__icon" aria-hidden="true">${icon('plus')}</span>
+        </button>
+      </h3>
+      <div
+        class="faq__panel"
+        id="faq-panel-${esc(item.id)}"
+        role="region"
+        aria-labelledby="faq-btn-${esc(item.id)}"
+        data-faq-panel
+      >
+        <div class="faq__panel-inner">
+          <p class="faq__answer">${esc(item.answer)}</p>
+        </div>
+      </div>
+    </article>`
+  ).join('');
+}
+
+/* ------------------------------------------------------------------ */
+/* Opções do Montador de Diagnóstico                                   */
+/* ------------------------------------------------------------------ */
+
+function renderBriefingOptions() {
+  const frontsEl = document.querySelector('[data-briefing-fronts]');
+  const goalsEl = document.querySelector('[data-briefing-goals]');
+
+  if (frontsEl) {
+    frontsEl.innerHTML = BRIEFING_OPTIONS.fronts.map(
+      (front, idx) => `
+      <button
+        class="pill-option${idx === 0 ? ' is-selected' : ''}"
+        type="button"
+        data-pill-value="${esc(front)}"
+        aria-pressed="${idx === 0 ? 'true' : 'false'}"
+      >${esc(front)}</button>`
+    ).join('');
+  }
+
+  if (goalsEl) {
+    goalsEl.innerHTML = BRIEFING_OPTIONS.goals.map(
+      (goal, idx) => `
+      <button
+        class="pill-option pill-option--wide${idx === 0 ? ' is-selected' : ''}"
+        type="button"
+        data-pill-value="${esc(goal)}"
+        aria-pressed="${idx === 0 ? 'true' : 'false'}"
+      >${esc(goal)}</button>`
+    ).join('');
+  }
 }
 
 /* ------------------------------------------------------------------ */
@@ -194,10 +285,13 @@ function renderSocials() {
   const list = document.querySelector('[data-social-list]');
   if (!list) return;
 
-  list.innerHTML = SOCIALS.map(
-    (social, i) => `
-    <li class="social__item" data-reveal style="--i: ${i}">
-      <a class="social__row" href="${esc(social.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(social.actionLabel || `Abrir ${social.name} do Grupo TECkiN em nova aba`)}">
+  list.innerHTML = SOCIALS.map((social) => {
+    const href = safeUrl(social.url, { allowRelative: false, allowHash: false });
+    if (!href) return '';
+
+    return `
+    <li class="social__item" data-reveal>
+      <a class="social__row" href="${esc(href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(social.actionLabel || `Abrir ${social.name} do Grupo TECkiN em nova aba`)}">
         <span class="social__icon">${icon(social.icon)}</span>
         <span class="social__body">
           <span class="social__name">${esc(social.name)}</span>
@@ -205,8 +299,8 @@ function renderSocials() {
         </span>
         <span class="social__go">${icon('arrowUpRight')}</span>
       </a>
-    </li>`
-  ).join('');
+    </li>`;
+  }).join('');
 }
 
 /* ------------------------------------------------------------------ */
@@ -215,6 +309,7 @@ function renderSocials() {
 
 function hydrateContacts() {
   const href = mailtoHref();
+  const email = safeEmail(SITE.contactEmail);
 
   document.querySelectorAll('[data-contact-link]').forEach((el) => {
     el.setAttribute('href', href);
@@ -222,7 +317,7 @@ function hydrateContacts() {
 
   document.querySelectorAll('[data-contact-email]').forEach((el) => {
     el.setAttribute('href', href);
-    el.textContent = SITE.contactEmail;
+    if (email) el.textContent = email;
   });
 }
 
@@ -232,15 +327,12 @@ function setYear() {
   });
 }
 
-/* ------------------------------------------------------------------ */
-/* Entrada                                                             */
-/* ------------------------------------------------------------------ */
-
 export function renderAll() {
   hydrateContacts();
-  renderHeroIndex();
   renderTeam();
   renderProjects();
+  renderFaq();
+  renderBriefingOptions();
   renderSocials();
   setYear();
 }
