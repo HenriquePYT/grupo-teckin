@@ -1,0 +1,7 @@
+# Grupo TECkiN — Política de rastreamento (SEO + AI Search / AgentReady)
+# Política padrão aberta para mecanismos de busca e agentes de resposta.
+User-agent: *
+Allow: /
+
+# Atualize o domínio abaixo ao publicar em domínio próprio
+Sitemap: https://henriquepyt.github.io/grupo-teckin/sitemap.xml

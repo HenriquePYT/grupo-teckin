@@ -1,0 +1,61 @@
+# Grupo TECkiN — Visão Completa
+
+> Estúdio brasileiro de tecnologia aplicada especializado em automação de processos, sites de alta performance e soluções de inteligência artificial sob medida.
+
+## Quem somos
+
+O Grupo TECkiN projeta e constrói sistemas sob medida para remover gargalos operacionais de empresas e empreendedores. Em vez de vender pacotes fechados de ferramentas, o grupo mapeia primeiro como o processo funciona hoje e escolhe a arquitetura mais direta para resolver o problema.
+
+O trabalho é conduzido diretamente pelos três colaboradores:
+
+- **Ryan Mendanha — Automação de processos**: Desenha e implementa fluxos automáticos que conectam planilhas, sistemas, APIs e mensageria, eliminando rotinas manuais repetitivas.
+- **Henrique Antonio — Desenvolvimento web**: Projeta e constrói sites rápidos, acessíveis, responsivos e estruturados para busca orgânica e leitura por mecanismos modernos.
+- **Samuel Silva — Inteligência artificial**: Integra modelos de linguagem (LLMs), agentes e automações inteligentes em rotinas reais de triagem, atendimento, síntese documental e análise.
+
+## Frentes de Atuação
+
+### 1. Automação de processos
+- Integrações entre planilhas, CRMs, ERPs, formulários e canais de mensageria.
+- Rotinas agendadas e pipelines de coleta, validação e consolidação de dados.
+- Relatórios periódicos enviados automaticamente no canal usado pela equipe.
+
+### 2. Sites de alta performance
+- Páginas institucionais, landing pages de conversão e portfólios construídos sem peso desnecessário.
+- Arquitetura HTML semântica, acessibilidade por teclado e leitores de tela, performance mobile-first e SEO técnico (dados estruturados JSON-LD, Open Graph, sitemap).
+
+### 3. Soluções de inteligência artificial
+- Classificadores e triagem automática de mensagens, leads e chamados.
+- Resumo e extração estruturada de documentos, PDFs e relatórios.
+- Assistentes e agentes integrados via API às ferramentas que a operação já utiliza.
+
+## Como trabalhamos
+
+1. **Diagnóstico**: Mapeamos o processo atual, onde ele trava e qual resultado importa.
+2. **Proposta**: Definimos escopo, prazo, entregáveis e o que fica de fora, com clareza.
+3. **Construção**: Entregas incrementais frequentes para acompanhamento próximo durante o desenvolvimento.
+4. **Evolução**: Monitoramos o uso real e ajustamos fluxos, performance ou integrações conforme o negócio cresce.
+
+## Perguntas Frequentes (FAQ)
+
+### O que o Grupo TECkiN entrega na prática?
+Entregamos sistemas sob medida em três frentes: automações que eliminam tarefas manuais entre ferramentas, sites rápidos e bem posicionados no Google, e fluxos de inteligência artificial aplicados a triagem, documentos e atendimento.
+
+### Preciso já saber qual ferramenta ou tecnologia usar?
+Não. O ponto de partida é sempre o problema operacional ou objetivo comercial. Durante o diagnóstico, mapeamos o fluxo atual e indicamos a solução mais simples e sustentável para o seu cenário.
+
+### Como funciona o orçamento e o prazo de um projeto?
+Após uma conversa curta de diagnóstico, enviamos uma proposta fechada com escopo detalhado, etapas de entrega, prazo estimado e investimento transparente antes de iniciar o desenvolvimento.
+
+### Vocês integram com sistemas que minha empresa já usa?
+Sim. Priorizamos conectar o que já funciona na sua rotina — como planilhas, e-mail, WhatsApp, CRMs, bancos de dados e APIs de terceiros — evitando trocas desnecessárias de plataforma.
+
+### Como funciona o contato e o acompanhamento?
+Você fala diretamente com quem projeta e programa o sistema, sem intermediários. Cada etapa tem pontos de validação curtos para garantir que a entrega resolva o problema real.
+
+## Canais Oficiais
+
+- **Site**: https://henriquepyt.github.io/grupo-teckin/
+- **E-mail**: contato@grupoteckin.com.br
+- **TikTok**: https://www.tiktok.com/@techkinn
+- **YouTube**: https://youtube.com/shorts/UwT8q-6qnMw
+- **Instagram**: https://www.instagram.com/reel/DhLmYQduFUl/

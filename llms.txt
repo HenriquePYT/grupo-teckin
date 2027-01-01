@@ -1,0 +1,23 @@
+# Grupo TECkiN
+
+> Estúdio brasileiro de tecnologia aplicada focado em automação de processos, sites de alta performance e soluções práticas de inteligência artificial sob medida.
+
+O Grupo TECkiN é formado por três sócios-executores — Ryan Mendanha, Henrique Antonio e Samuel Silva — que atuam diretamente no diagnóstico, desenvolvimento e evolução de cada projeto, sem camadas intermediárias.
+
+## Páginas e Recursos
+
+- [Site institucional](https://henriquepyt.github.io/grupo-teckin/): Visão geral das frentes, simulador interativo, equipe, projetos em andamento, perguntas frequentes e diagnóstico rápido.
+- [Documentação completa para agentes](https://henriquepyt.github.io/grupo-teckin/llms-full.txt): Detalhamento completo de serviços, metodologia, equipe, perguntas frequentes e canais de contato.
+
+## Frentes de Atuação
+
+- **Automação de processos**: Integrações entre planilhas, sistemas, CRMs e mensageria, rotinas agendadas e geração automática de relatórios.
+- **Sites de alta performance**: Sites institucionais, portfólios e landing pages construídos sob medida com foco em velocidade, acessibilidade (WCAG AA), responsividade mobile-first e SEO técnico.
+- **Soluções de inteligência artificial**: Assistentes, classificadores, agentes e fluxos com LLMs integrados via API para triagem de mensagens, resumo de documentos, atendimento e apoio à decisão.
+
+## Contato
+
+- E-mail: contato@grupoteckin.com.br
+- TikTok: https://www.tiktok.com/@techkinn
+- YouTube: https://youtube.com/shorts/UwT8q-6qnMw
+- Instagram: https://www.instagram.com/reel/DhLmYQduFUl/

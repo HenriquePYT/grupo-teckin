@@ -1,49 +1,35 @@
 /**
- * Grupo TECkiN — Projetos futuros.
- *
- * COMO ADICIONAR UM PROJETO REAL
- * 1. Preencha um objeto (ou crie um novo) com:
- *    {
- *      id: 'nome-curto',
- *      name: 'Nome do projeto',
- *      description: 'O que o projeto faz, em uma ou duas frases.',
- *      technologies: ['React', 'Node.js', 'OpenAI'],
- *      status: 'em-desenvolvimento' | 'em-breve' | 'reservado',
- *      link: 'https://...' (ou '' enquanto não houver link público),
- *      featured: true (opcional — destaca o cartão em escuro, ocupando 7 colunas),
- *      year: '2026' (opcional),
- *    }
- * 2. O cartão é renderizado automaticamente pelo módulo render.js.
- *
- * LAYOUT: o cartão com featured: true ocupa 7 colunas; o segundo item ocupa 5
- * colunas (fechando a primeira linha); demais itens ocupam 4 colunas cada;
- * status 'reservado' ocupa a linha inteira como um slot tracejado.
+ * Grupo TECkiN — Projetos em andamento e portfólio.
  */
 
 export const PROJECT_STATUS = {
   'em-desenvolvimento': { label: 'Em desenvolvimento', tone: 'active' },
   'em-breve': { label: 'Em breve', tone: 'soon' },
-  reservado: { label: 'Espaço reservado', tone: 'reserved' },
+  reservado: { label: 'Espaço aberto', tone: 'reserved' },
 };
 
 export const PROJECTS = [
   {
     id: 'projeto-01',
-    name: 'Projeto em desenvolvimento',
+    category: 'Laboratório TECkiN',
+    name: 'Primeiro projeto em construção',
     description:
-      'Nome, escopo e tecnologias serão revelados assim que a primeira versão estiver pronta. Estamos construindo.',
+      'Primeira entrega do estúdio em desenvolvimento ativo. Demonstração e stack entram aqui no lançamento.',
     technologies: [],
+    emptyTechLabel: 'Stack no lançamento',
     status: 'em-desenvolvimento',
     link: '',
     featured: true,
-    year: '',
+    year: '2026',
   },
   {
     id: 'projeto-02',
+    category: 'Próximo ciclo',
     name: 'Próximo lançamento',
     description:
-      'Um novo projeto está em fase de planejamento. Em breve, todos os detalhes por aqui.',
+      'Em fase de prototipação. Em breve publicamos o resumo e o link por aqui.',
     technologies: [],
+    emptyTechLabel: 'Em definição',
     status: 'em-breve',
     link: '',
     featured: false,
@@ -51,12 +37,15 @@ export const PROJECTS = [
   },
   {
     id: 'projeto-03',
-    name: 'Espaço reservado para projeto',
+    category: 'Sob medida',
+    name: 'Seu projeto pode entrar aqui',
     description:
-      'Slot livre para a próxima ideia sair do papel: nome, descrição, tecnologias e link entram aqui.',
-    technologies: [],
+      'Monte um diagnóstico rápido em menos de 1 minuto e receba um caminho direto para sua ideia.',
+    technologies: ['Automação', 'Sites', 'IA'],
     status: 'reservado',
     link: '',
+    ctaAction: 'briefing',
+    ctaLabel: 'Montar diagnóstico',
     featured: false,
     year: '',
   },

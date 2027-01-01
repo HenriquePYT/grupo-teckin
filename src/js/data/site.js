@@ -1,6 +1,6 @@
 /**
  * Grupo TECkiN — configurações gerais do site.
- * Edite este arquivo para atualizar contato, navegação e redes sociais.
+ * Edite este arquivo para atualizar contato, WhatsApp, navegação e redes sociais.
  */
 
 export const SITE = {
@@ -8,39 +8,58 @@ export const SITE = {
   tagline: 'Automação, sites e IA sob medida.',
 
   /**
+   * URL pública do site (atualize ao apontar domínio próprio).
+   */
+  siteUrl: 'https://henriquepyt.github.io/grupo-teckin/',
+
+  /**
    * ⚠️ SUBSTITUA pelo e-mail oficial do grupo antes de publicar.
-   * Todos os botões "Falar com a gente" e o link do rodapé usam este endereço.
+   * Todos os botões de contato, o rodapé e o Diagnóstico Rápido usam este endereço.
    */
   contactEmail: 'contato@grupoteckin.com.br',
-  contactSubject: 'Projeto — Grupo TECkiN',
+  contactSubject: 'Diagnóstico — Grupo TECkiN',
+
+  /**
+   * Opcional: preencha no formato DDI + DDD + número (somente dígitos, ex.: '5511999999999')
+   * para ativar automaticamente o botão "Enviar no WhatsApp" no Diagnóstico Rápido.
+   */
+  whatsapp: '',
 
   nav: [
     { id: 'a-ideia', label: 'A Ideia' },
-    { id: 'colaboradores', label: 'Colaboradores' },
+    { id: 'colaboradores', label: 'Equipe' },
     { id: 'projetos', label: 'Projetos' },
-    { id: 'redes-sociais', label: 'Redes Sociais' },
+    { id: 'duvidas', label: 'Dúvidas' },
   ],
 };
 
 /**
- * Frentes de atuação exibidas no índice do hero.
- * A ordem aqui define a ordem na tela.
+ * Opções do Montador de Diagnóstico / Briefing Rápido.
  */
-export const HERO_INDEX = [
-  { num: '01', label: 'Automação', note: 'Processos que rodam sozinhos' },
-  { num: '02', label: 'Sites', note: 'Rápidos de verdade' },
-  { num: '03', label: 'IA', note: 'Aplicada ao que importa' },
-];
+export const BRIEFING_OPTIONS = {
+  fronts: [
+    'Automação de processos',
+    'Site de alta performance',
+    'Solução de IA',
+    'Quero avaliar junto',
+  ],
+  goals: [
+    'Eliminar tarefas manuais em planilhas e relatórios',
+    'Criar ou renovar um site rápido e bem estruturado',
+    'Automatizar triagem, atendimento ou documentos com IA',
+    'Integrar ferramentas que já usamos (CRM, WhatsApp, APIs)',
+  ],
+};
 
 /**
- * Redes sociais oficiais do Grupo TECkiN.
+ * Redes sociais oficiais do Grupo TECkiN (URLs limpas, sem parâmetros de rastreio).
  * Para adicionar outra, inclua um objeto com icon: 'tiktok' | 'youtube' | 'instagram'.
  */
 export const SOCIALS = [
   {
     id: 'tiktok',
     name: 'TikTok',
-    meta: '@techkinn',
+    meta: '@techkinn · bastidores e demos',
     url: 'https://www.tiktok.com/@techkinn',
     icon: 'tiktok',
     actionLabel: 'Abrir o TikTok do Grupo TECkiN em nova aba',
@@ -48,16 +67,16 @@ export const SOCIALS = [
   {
     id: 'youtube',
     name: 'YouTube',
-    meta: 'Short oficial',
-    url: 'https://youtube.com/shorts/UwT8q-6qnMw?si=oUx5qXCUlpEEUTg6',
+    meta: 'Shorts · demonstrações práticas',
+    url: 'https://youtube.com/shorts/UwT8q-6qnMw',
     icon: 'youtube',
     actionLabel: 'Abrir o YouTube Shorts do Grupo TECkiN em nova aba',
   },
   {
     id: 'instagram',
     name: 'Instagram',
-    meta: 'Reel oficial',
-    url: 'https://www.instagram.com/reel/DhLmYQduFUl/?utm_source=ig_web_copy_link&bqrl=NTc4MTIwNjQ2YQ==',
+    meta: 'Reels · novidades do estúdio',
+    url: 'https://www.instagram.com/reel/DhLmYQduFUl/',
     icon: 'instagram',
     actionLabel: 'Abrir o Instagram do Grupo TECkiN em nova aba',
   },
